@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel FIDS - Terminal Nova</title>
+    <link rel="stylesheet" href="styles/fids.css">
+</head>
+
+<body>
+    <input type="checkbox" id="theme-toggle" class="theme-toggle" hidden="hidden" />
+    <!-- Checkbox oculto para el toggle de temas sin JS -->
+    <!-- Landmarks semanticos exigidos (Header, Main, Footer) -->
+    <header class="main-header">
+        <div class="header-container">
+            <h1 class="fids-title">SALIDAS</h1>
+            <div class="header-actions">
+                <!-- Se requiere fecha y hora explicita -->
+                <time datetime="2026-04-19T08:00" class="shift-time">19 Abr 2026, 08:00 AM</time>
+                <label for="theme-toggle" class="theme-label">
+                    <span class="theme-switch"></span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="table-wrapper">
+            <table class="flight-table">
+                <caption>Información en tiempo real de salidas programadas</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Vuelo</th>
+                        <th scope="col">Aerolínea</th>
+                        <th scope="col">Destino</th>
+                        <th scope="col">Hora</th>
+                        <th scope="col">Puerta</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-flight-status="on-time" class="flight-row">
+                        <td data-cell="flight">NV-101</td>
+                        <td data-cell="airline">Nova Air</td>
+                        <td data-cell="destination">Caracas (CCS)</td>
+                        <td data-cell="time">08:15</td>
+                        <td data-cell="gate">A01</td>
+                        <td data-cell="status"><span class="status-badge">A TIEMPO</span></td>
+                    </tr>
+                    <tr data-flight-status="boarding" class="flight-row">
+                        <td data-cell="flight">NV-204</td>
+                        <td data-cell="airline">Alas del Sur</td>
+                        <td data-cell="destination">Maiquetía (MIQ)</td>
+                        <td data-cell="time">08:45</td>
+                        <td data-cell="gate">A03</td>
+                        <td data-cell="status"><span class="status-badge">ABORDANDO</span></td>
+                    </tr>
+                    <tr data-flight-status="delayed" class="flight-row">
+                        <td data-cell="flight">NV-317</td>
+                        <td data-cell="airline">Caribe Express</td>
+                        <td data-cell="destination">Bogotá (BOG)</td>
+                        <td data-cell="time">09:00</td>
+                        <td data-cell="gate">B02</td>
+                        <td data-cell="status"><span class="status-badge">DEMORADO</span></td>
+                    </tr>
+                    <tr data-flight-status="on-time" class="flight-row">
+                        <td data-cell="flight">NV-422</td>
+                        <td data-cell="airline">AirAndes</td>
+                        <td data-cell="destination">Lima (LIM)</td>
+                        <td data-cell="time">09:30</td>
+                        <td data-cell="gate">B05</td>
+                        <td data-cell="status"><span class="status-badge">A TIEMPO</span></td>
+                    </tr>
+                    <tr data-flight-status="closed" class="flight-row">
+                        <td data-cell="flight">NV-509</td>
+                        <td data-cell="airline">TropicAir</td>
+                        <td data-cell="destination">Panamá City (PTY)</td>
+                        <td data-cell="time">10:00</td>
+                        <td data-cell="gate">C01</td>
+                        <td data-cell="status"><span class="status-badge">CERRADO</span></td>
+                    </tr>
+                    <tr data-flight-status="boarding" class="flight-row">
+                        <td data-cell="flight">NV-613</td>
+                        <td data-cell="airline">Nova Air</td>
+                        <td data-cell="destination">Miami (MIA)</td>
+                        <td data-cell="time">10:15</td>
+                        <td data-cell="gate">C03</td>
+                        <td data-cell="status"><span class="status-badge">ABORDANDO</span></td>
+                    </tr>
+                    <tr data-flight-status="delayed" class="flight-row">
+                        <td data-cell="flight">NV-718</td>
+                        <td data-cell="airline">Caribe Express</td>
+                        <td data-cell="destination">Madrid (MAD)</td>
+                        <td data-cell="time">10:45</td>
+                        <td data-cell="gate">D01</td>
+                        <td data-cell="status"><span class="status-badge">DEMORADO</span></td>
+                    </tr>
+                    <tr data-flight-status="on-time" class="flight-row">
+                        <td data-cell="flight">NV-821</td>
+                        <td data-cell="airline">AltaRuta</td>
+                        <td data-cell="destination">Buenos Aires (EZE)</td>
+                        <td data-cell="time">11:00</td>
+                        <td data-cell="gate">D04</td>
+                        <td data-cell="status"><span class="status-badge">A TIEMPO</span></td>
+                    </tr>
+                    <tr data-flight-status="cancelled" class="flight-row">
+                        <td data-cell="flight">NV-905</td>
+                        <td data-cell="airline">SolAir</td>
+                        <td data-cell="destination">Ciudad de México (MEX)</td>
+                        <td data-cell="time">11:30</td>
+                        <td data-cell="gate">A07</td>
+                        <td data-cell="status"><span class="status-badge">CANCELADO</span></td>
+                    </tr>
+                    <tr data-flight-status="on-time" class="flight-row">
+                        <td data-cell="flight">NV-012</td>
+                        <td data-cell="airline">AirAndes</td>
+                        <td data-cell="destination">São Paulo (GRU)</td>
+                        <td data-cell="time">12:00</td>
+                        <td data-cell="gate">B08</td>
+                        <td data-cell="status"><span class="status-badge">A TIEMPO</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Terminal Nova - Panel FIDS</p>
+    </footer>
+</body>
+
+</html>
